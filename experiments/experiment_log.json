@@ -1,0 +1,142 @@
+[
+  {
+    "experiment_id": "EXP-20261203-144007-MajorityBaseline",
+    "timestamp_utc": "2026-12-03T14:40:07.487949+00:00",
+    "dataset_version": "SYNTHETIC_DEMO_ONLY",
+    "preproc_config_hash": "63cab6adc23e",
+    "split_id": "holdout20_sgkf5_seed42",
+    "model": "MajorityBaseline",
+    "seed": 42,
+    "metrics_val": {
+      "accuracy": 0.4737,
+      "balanced_accuracy": 0.4556,
+      "f1": 0.6154,
+      "roc_auc": 0.4555555555555556
+    },
+    "metrics_test": {
+      "balanced_accuracy": 0.5,
+      "f1": 0.5714
+    },
+    "notes": "Candidate"
+  },
+  {
+    "experiment_id": "EXP-20261203-144007-LogisticRegression",
+    "timestamp_utc": "2026-12-03T14:40:07.487949+00:00",
+    "dataset_version": "SYNTHETIC_DEMO_ONLY",
+    "preproc_config_hash": "63cab6adc23e",
+    "split_id": "holdout20_sgkf5_seed42",
+    "model": "LogisticRegression",
+    "seed": 42,
+    "metrics_val": {
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0
+    },
+    "metrics_test": {
+      "balanced_accuracy": 1.0,
+      "f1": 1.0
+    },
+    "notes": "Selected"
+  },
+  {
+    "experiment_id": "EXP-20261203-144007-RandomForest",
+    "timestamp_utc": "2026-12-03T14:40:07.487949+00:00",
+    "dataset_version": "SYNTHETIC_DEMO_ONLY",
+    "preproc_config_hash": "63cab6adc23e",
+    "split_id": "holdout20_sgkf5_seed42",
+    "model": "RandomForest",
+    "seed": 42,
+    "metrics_val": {
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0
+    },
+    "metrics_test": {
+      "balanced_accuracy": 1.0,
+      "f1": 1.0
+    },
+    "notes": "Candidate"
+  },
+  {
+    "experiment_id": "EXP-20261203-144007-SVM_RBF",
+    "timestamp_utc": "2026-12-03T14:40:07.487949+00:00",
+    "dataset_version": "SYNTHETIC_DEMO_ONLY",
+    "preproc_config_hash": "63cab6adc23e",
+    "split_id": "holdout20_sgkf5_seed42",
+    "model": "SVM_RBF",
+    "seed": 42,
+    "metrics_val": {
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0
+    },
+    "metrics_test": {
+      "balanced_accuracy": 1.0,
+      "f1": 1.0
+    },
+    "notes": "Candidate"
+  },
+  {
+    "experiment_id": "EXP-20261203-144007-GradientBoosting",
+    "timestamp_utc": "2026-12-03T14:40:07.487949+00:00",
+    "dataset_version": "SYNTHETIC_DEMO_ONLY",
+    "preproc_config_hash": "63cab6adc23e",
+    "split_id": "holdout20_sgkf5_seed42",
+    "model": "GradientBoosting",
+    "seed": 42,
+    "metrics_val": {
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0
+    },
+    "metrics_test": {
+      "balanced_accuracy": 1.0,
+      "f1": 1.0
+    },
+    "notes": "Candidate"
+  },
+  {
+    "experiment_id": "EXP-20261203-144007-SmallEEGCNN",
+    "timestamp_utc": "2026-12-03T14:40:07.487949+00:00",
+    "dataset_version": "SYNTHETIC_DEMO_ONLY",
+    "preproc_config_hash": "63cab6adc23e",
+    "split_id": "holdout20_sgkf5_seed42",
+    "model": "SmallEEGCNN",
+    "seed": 42,
+    "metrics_val": {
+      "accuracy": 0.6316,
+      "balanced_accuracy": 0.6333,
+      "f1": 0.6316,
+      "roc_auc": 0.8222222222222222
+    },
+    "metrics_test": {
+      "balanced_accuracy": 1.0,
+      "f1": 1.0
+    },
+    "notes": "Candidate"
+  },
+  {
+    "experiment_id": "EXP-20261203-144007-CNN_LSTM",
+    "timestamp_utc": "2026-12-03T14:40:07.487949+00:00",
+    "dataset_version": "SYNTHETIC_DEMO_ONLY",
+    "preproc_config_hash": "63cab6adc23e",
+    "split_id": "holdout20_sgkf5_seed42",
+    "model": "CNN_LSTM",
+    "seed": 42,
+    "metrics_val": {
+      "accuracy": 0.6316,
+      "balanced_accuracy": 0.6278,
+      "f1": 0.6667,
+      "roc_auc": 0.7111111111111111
+    },
+    "metrics_test": {
+      "balanced_accuracy": 1.0,
+      "f1": 1.0
+    },
+    "notes": "Candidate"
+  }
+]

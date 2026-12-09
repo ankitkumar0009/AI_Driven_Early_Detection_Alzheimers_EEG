@@ -1,0 +1,48 @@
+# Model & validation configuration (Section 14 & Section 15)
+task:
+  positive_class: "AD"
+  classes: ["CN", "AD"] # Binary primary task; multi-class (CN, AD, FTD) supported when present
+  aggregation_rule: "mean_probability" # mean_probability | majority_vote | median_probability | trimmed_mean
+  decision_threshold: 0.5
+
+splits:
+  scheme: "stratified_group_kfold" # holdout | stratified_group_kfold | loso
+  n_splits: 5
+  test_size: 0.2
+  val_size: 0.2
+  seed: 42
+
+classical_models:
+  majority_baseline:
+    enabled: true
+  logistic_regression:
+    enabled: true
+    C_grid: [0.01, 0.1, 1.0, 10.0]
+    penalty: "l2"
+    class_weight: "balanced"
+    max_iter: 2000
+  svm_rbf:
+    enabled: true
+    C_grid: [0.1, 1.0, 10.0]
+    gamma: "scale"
+    class_weight: "balanced"
+  random_forest:
+    enabled: true
+    n_estimators: 200
+    max_depth: 10
+    min_samples_leaf: 3
+    class_weight: "balanced"
+
+cnn:
+  enabled: true
+  channels: 19
+  dropout: 0.5
+  lr: 0.001
+  weight_decay: 0.01
+  batch_size: 32
+  epochs: 30
+  patience: 8
+
+evaluation:
+  bootstrap_iterations: 500
+  seed: 42

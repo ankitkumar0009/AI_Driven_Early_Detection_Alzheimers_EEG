@@ -1,0 +1,29 @@
+# Feature engineering configuration (Section 7.2 & Section 13)
+bands:
+  delta: [0.5, 4.0]
+  theta: [4.0, 8.0]
+  alpha: [8.0, 13.0]
+  beta: [13.0, 30.0]
+  gamma: [30.0, 45.0]
+
+psd:
+  method: welch
+  window: hann
+  nperseg_s: 2.0
+  overlap_ratio: 0.5
+  total_band: [0.5, 45.0]
+  log_transform: true
+
+families:
+  time_domain: true
+  hjorth: true
+  band_power_abs: true
+  band_power_rel: true
+  band_ratios: true
+  spectral_shape: true
+  complexity: true # Permutation entropy & Higuchi fractal dimension (lightweight)
+
+selection:
+  scaler: robust # standard | robust
+  drop_near_constant_var: 1.0e-8
+  correlation_threshold: 0.98

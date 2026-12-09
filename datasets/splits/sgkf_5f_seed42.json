@@ -1,0 +1,200 @@
+{
+  "n_folds": 5,
+  "folds": [
+    {
+      "fold": 0,
+      "train_participants": [
+        "sub-syn001",
+        "sub-syn003",
+        "sub-syn005",
+        "sub-syn006",
+        "sub-syn008",
+        "sub-syn009",
+        "sub-syn010",
+        "sub-syn011",
+        "sub-syn012",
+        "sub-syn013",
+        "sub-syn014",
+        "sub-syn015",
+        "sub-syn016",
+        "sub-syn017",
+        "sub-syn018",
+        "sub-syn020",
+        "sub-syn021",
+        "sub-syn022",
+        "sub-syn023"
+      ],
+      "eval_participants": [
+        "sub-syn002",
+        "sub-syn004",
+        "sub-syn007",
+        "sub-syn019",
+        "sub-syn024"
+      ],
+      "train_epoch_counts": {
+        "0": 169,
+        "1": 186
+      },
+      "eval_epoch_counts": {
+        "0": 57,
+        "1": 38
+      }
+    },
+    {
+      "fold": 1,
+      "train_participants": [
+        "sub-syn001",
+        "sub-syn002",
+        "sub-syn003",
+        "sub-syn004",
+        "sub-syn006",
+        "sub-syn007",
+        "sub-syn008",
+        "sub-syn010",
+        "sub-syn011",
+        "sub-syn013",
+        "sub-syn014",
+        "sub-syn015",
+        "sub-syn016",
+        "sub-syn017",
+        "sub-syn018",
+        "sub-syn019",
+        "sub-syn021",
+        "sub-syn023",
+        "sub-syn024"
+      ],
+      "eval_participants": [
+        "sub-syn005",
+        "sub-syn009",
+        "sub-syn012",
+        "sub-syn020",
+        "sub-syn022"
+      ],
+      "train_epoch_counts": {
+        "0": 171,
+        "1": 186
+      },
+      "eval_epoch_counts": {
+        "0": 55,
+        "1": 38
+      }
+    },
+    {
+      "fold": 2,
+      "train_participants": [
+        "sub-syn002",
+        "sub-syn004",
+        "sub-syn005",
+        "sub-syn006",
+        "sub-syn007",
+        "sub-syn008",
+        "sub-syn009",
+        "sub-syn010",
+        "sub-syn011",
+        "sub-syn012",
+        "sub-syn013",
+        "sub-syn014",
+        "sub-syn018",
+        "sub-syn019",
+        "sub-syn020",
+        "sub-syn021",
+        "sub-syn022",
+        "sub-syn023",
+        "sub-syn024"
+      ],
+      "eval_participants": [
+        "sub-syn001",
+        "sub-syn003",
+        "sub-syn015",
+        "sub-syn016",
+        "sub-syn017"
+      ],
+      "train_epoch_counts": {
+        "0": 188,
+        "1": 169
+      },
+      "eval_epoch_counts": {
+        "0": 38,
+        "1": 55
+      }
+    },
+    {
+      "fold": 3,
+      "train_participants": [
+        "sub-syn001",
+        "sub-syn002",
+        "sub-syn003",
+        "sub-syn004",
+        "sub-syn005",
+        "sub-syn006",
+        "sub-syn007",
+        "sub-syn009",
+        "sub-syn011",
+        "sub-syn012",
+        "sub-syn014",
+        "sub-syn015",
+        "sub-syn016",
+        "sub-syn017",
+        "sub-syn019",
+        "sub-syn020",
+        "sub-syn021",
+        "sub-syn022",
+        "sub-syn024"
+      ],
+      "eval_participants": [
+        "sub-syn008",
+        "sub-syn010",
+        "sub-syn013",
+        "sub-syn018",
+        "sub-syn023"
+      ],
+      "train_epoch_counts": {
+        "0": 188,
+        "1": 169
+      },
+      "eval_epoch_counts": {
+        "0": 38,
+        "1": 55
+      }
+    },
+    {
+      "fold": 4,
+      "train_participants": [
+        "sub-syn001",
+        "sub-syn002",
+        "sub-syn003",
+        "sub-syn004",
+        "sub-syn005",
+        "sub-syn007",
+        "sub-syn008",
+        "sub-syn009",
+        "sub-syn010",
+        "sub-syn012",
+        "sub-syn013",
+        "sub-syn015",
+        "sub-syn016",
+        "sub-syn017",
+        "sub-syn018",
+        "sub-syn019",
+        "sub-syn020",
+        "sub-syn022",
+        "sub-syn023",
+        "sub-syn024"
+      ],
+      "eval_participants": [
+        "sub-syn006",
+        "sub-syn011",
+        "sub-syn014",
+        "sub-syn021"
+      ],
+      "train_epoch_counts": {
+        "0": 188,
+        "1": 186
+      },
+      "eval_epoch_counts": {
+        "0": 38,
+        "1": 38
+      }
+    }
+  ]
+}

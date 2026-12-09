@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.matplotlib_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Database & temp uploads
+backend/*.db
+backend/uploads/
+
+# Legacy prototype data folder and raw/interim EEG data (governance rule: never commit raw/restricted EEG data)
+data/
+datasets/raw/*
+!datasets/raw/.gitkeep
+datasets/interim/*
+!datasets/interim/.gitkeep
+
+mlruns/
+*.tmp
+.DS_Store
+Thumbs.db

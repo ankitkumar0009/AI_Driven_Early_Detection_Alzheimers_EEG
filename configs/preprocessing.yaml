@@ -1,0 +1,51 @@
+# Preprocessing configuration (Section 12 & Appendix D.1)
+dataset:
+  name: "OpenNeuro ds004504 (or compatible 10-20 EEG BIDS/EDF/SET)"
+  expected_channels:
+    - Fp1
+    - Fp2
+    - F7
+    - F3
+    - Fz
+    - F4
+    - F8
+    - T3
+    - C3
+    - Cz
+    - C4
+    - T4
+    - T5
+    - P3
+    - Pz
+    - P4
+    - T6
+    - O1
+    - O2
+  # Alternative modern 10-20 aliases mapped automatically (T7->T3, T8->T4, P7->T5, P8->T6)
+  channel_aliases:
+    T7: T3
+    T8: T4
+    P7: T5
+    P8: T6
+  min_duration_s: 10.0
+
+sampling_rate_target: 250
+bandpass:
+  l_freq: 0.5
+  h_freq: 45.0
+  fir_design: firwin
+notch:
+  freqs: [50.0]
+  enabled: false # Enable only if h_freq > 50 Hz
+reference: average
+
+epoch:
+  length_s: 4.0
+  step_s: 2.0 # 50% overlap
+
+artifact:
+  method: threshold # threshold | ica | provided_derivative
+  peak_to_peak_uv: 150.0 # To be tuned on training data only
+  min_ptp_uv: 0.5 # Flat-segment rejection threshold
+
+seed: 42

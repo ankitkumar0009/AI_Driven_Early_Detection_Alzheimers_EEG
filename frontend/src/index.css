@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background: radial-gradient(circle at 15% 15%, rgba(14, 165, 233, 0.12), transparent 38%),
+      radial-gradient(circle at 85% 20%, rgba(59, 130, 246, 0.14), transparent 40%),
+      linear-gradient(160deg, #030712 0%, #071229 52%, #050b1c 100%);
+    min-height: 100vh;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+}
+
+.glass-card {
+  background: rgba(11, 22, 48, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  box-shadow: 0 10px 35px -10px rgba(2, 6, 23, 0.7);
+}
+
+.glass-panel {
+  background: rgba(15, 29, 62, 0.55);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
