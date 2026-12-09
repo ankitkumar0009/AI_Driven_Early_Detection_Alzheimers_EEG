@@ -1,0 +1,16 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+.matplotlib_cache
+frontend/node_modules
+frontend/dist
+frontend/tsconfig.tsbuildinfo
+data
+datasets/raw
+datasets/interim
+backend/*.db
+backend/uploads
+*.tmp
