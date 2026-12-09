@@ -14,7 +14,7 @@ import {
 import { NeuralBrain3D } from "../components/NeuralBrain3D";
 import { ResearchBanner } from "../components/ResearchBanner";
 import { NavKey } from "../layouts/DashboardLayout";
-import { api } from "../services/api";
+import { api, apiUrl } from "../services/api";
 
 export function LandingPage({
   onEnterWorkbench,
@@ -245,7 +245,7 @@ export function LandingPage({
                 View Experiment History &amp; PDF Export →
               </button>
               <a
-                href="/docs"
+                href={apiUrl("/docs")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-semibold text-cyan-300 hover:underline"

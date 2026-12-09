@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Download } from "lucide-react";
-import { api } from "../services/api";
+import { api, apiUrl } from "../services/api";
 
 export function ExperimentsPage() {
   const [experiments, setExperiments] = useState<any[]>([]);
@@ -48,7 +48,7 @@ export function ExperimentsPage() {
                   </div>
 
                   <a
-                    href={`/api/experiments/${encodeURIComponent(exp.experiment_id)}/pdf`}
+                    href={apiUrl(`/api/experiments/${encodeURIComponent(exp.experiment_id)}/pdf`)}
                     className="inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-3.5 py-2 text-xs font-semibold text-slate-950 hover:brightness-110"
                   >
                     <Download className="h-4 w-4" />

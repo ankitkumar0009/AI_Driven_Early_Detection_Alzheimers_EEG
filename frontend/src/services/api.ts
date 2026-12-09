@@ -3,6 +3,11 @@ export interface ApiError {
 }
 
 const TOKEN_KEY = "neuroeeg_token";
+export const API_BASE = (import.meta as any).env?.VITE_API_BASE_URL || "";
+
+export function apiUrl(path: string): string {
+  return `${API_BASE}${path}`;
+}
 
 export function getStoredToken(): string | null {
   return localStorage.getItem(TOKEN_KEY);
@@ -21,7 +26,7 @@ async function request<T>(url: string, options: RequestInit = {}): Promise<T> {
   if (token) {
     headers["Authorization"] = `Bearer ${token}`;
   }
-  const resp = await fetch(url, { ...options, headers });
+  const resp = await fetch(apiUrl(url), { ...options, headers });
   const data = await resp.json().catch(() => ({}));
   if (!resp.ok) {
     throw new Error((data as ApiError).detail || `HTTP ${resp.status}`);

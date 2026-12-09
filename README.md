@@ -83,3 +83,11 @@ npm run dev     # Runs Vite dev server at http://127.0.0.1:5173 (proxied to :800
 ```
 
 *(Default local academic demo login in Admin & Settings: `researcher` / `research123`.)*
+
+## GitHub CI/CD, GitHub Pages & GHCR Deployment
+
+Every push to `main` triggers [ci-and-deploy.yml](.github/workflows/ci-and-deploy.yml):
+1. **`backend-tests`**: Runs `pytest -v` on Python 3.11.
+2. **`build-and-deploy-pages`**: Builds `frontend/` and deploys it to GitHub Pages (`https://ankitkumar0009.github.io/AI_Driven_Early_Detection_Alzheimers_EEG/`). In your GitHub repository, ensure **Settings → Pages → Build and deployment → Source** is set to **GitHub Actions**.
+3. **`publish-ghcr-image`**: Builds and publishes the multi-stage full-stack Docker image (`ghcr.io/ankitkumar0009/neurodetect-ai-eeg:latest`) directly inside GitHub Packages.
+
