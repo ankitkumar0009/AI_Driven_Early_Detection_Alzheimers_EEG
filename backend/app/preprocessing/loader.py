@@ -101,16 +101,19 @@ def read_raw_eeg(
 def normalize_channel_names(
     raw: mne.io.BaseRaw, aliases: dict[str, str] | None = None
 ) -> list[str]:
-    """Normalize channel names (strip 'EEG ' prefix, apply 10-20 aliases) in-place."""
+    """Normalize channel names (strip 'EEG ' prefix, trailing dots, and apply 10-20 aliases)."""
     mapping: dict[str, str] = {}
     alias_map = {k.upper(): v for k, v in (aliases or {}).items()}
+    canonical_19 = {c.upper(): c for c in DEFAULT_19_CHANNELS}
     for ch in raw.ch_names:
         clean = ch.strip()
         if clean.upper().startswith("EEG "):
             clean = clean[4:].strip()
         if "-" in clean:
             clean = clean.split("-")[0].strip()
-        canonical = alias_map.get(clean.upper(), clean)
+        clean = clean.rstrip(".").strip()
+        upper = clean.upper()
+        canonical = alias_map.get(upper, canonical_19.get(upper, clean))
         if canonical != ch:
             mapping[ch] = canonical
     if mapping:

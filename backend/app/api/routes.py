@@ -170,12 +170,17 @@ def list_samples() -> dict[str, Any]:
     if SAMPLES_DIR.exists():
         for p in sorted(SAMPLES_DIR.iterdir()):
             if p.is_file() and p.suffix.lower() in SUPPORTED_EXTENSIONS:
+                desc = (
+                    "PhysioNet EEGMMIDB public EEG recording (S033R02, 160 Hz, 64 ch -> 19-ch 10-20 subset)"
+                    if p.name.upper().startswith("S033")
+                    else "Approved de-identified synthetic demo EEG sample"
+                )
                 items.append(
                     {
                         "sample_id": p.name,
                         "format": p.suffix.lower(),
                         "size_kb": round(p.stat().st_size / 1024.0, 1),
-                        "description": "Approved de-identified synthetic demo EEG sample",
+                        "description": desc,
                     }
                 )
     return {"samples": items, "notice": RESEARCH_NOTICE}

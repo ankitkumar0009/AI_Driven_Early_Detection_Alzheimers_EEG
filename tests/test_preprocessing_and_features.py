@@ -68,3 +68,19 @@ def test_feature_sine_wave_alpha_peak() -> None:
     feat_map = dict(zip(names, vec))
     assert feat_map["O1_rel_alpha"] > 0.85
     assert abs(feat_map["O1_spec_peak_alpha_hz"] - 10.0) <= 0.6
+
+
+def test_physionet_trailing_dots_channel_normalization() -> None:
+    cfg = load_yaml("configs/preprocessing.yaml")
+    physionet_names = [
+        "Fp1.", "Fp2.", "F7..", "F3..", "Fz..", "F4..", "F8..",
+        "T7..", "C3..", "Cz..", "C4..", "T8..",
+        "P7..", "P3..", "Pz..", "P4..", "P8..", "O1..", "O2..",
+    ]
+    rng = np.random.default_rng(3)
+    data = simulate_participant_eeg(rng, group="CN", sfreq=160.0, duration_s=12.0)
+    raw = _make_raw(data, ch_names=physionet_names, sfreq=160.0)
+    epochs, qc, _ = preprocess_raw(raw, cfg)
+    assert qc["channels"] == DEFAULT_19_CHANNELS
+    assert qc["sfreq"] == 250.0
+    assert epochs.shape[0] > 0
