@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: neurodetect-ai-eeg
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: EEG_JWT_SECRET
+        generateValue: true
