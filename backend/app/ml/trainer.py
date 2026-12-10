@@ -15,7 +15,7 @@ import torch
 from sklearn.base import BaseEstimator
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.dummy import DummyClassifier
-from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier
+from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GridSearchCV, StratifiedGroupKFold
 from sklearn.pipeline import Pipeline
@@ -125,11 +125,11 @@ def _build_classical_estimator(
                 ("scaler", scaler),
                 (
                     "clf",
-                    GradientBoostingClassifier(
-                        n_estimators=120,
-                        learning_rate=0.05,
-                        max_depth=3,
-                        subsample=0.85,
+                    HistGradientBoostingClassifier(
+                        max_iter=120,
+                        learning_rate=0.06,
+                        max_depth=5,
+                        l2_regularization=1.0,
                         random_state=seed,
                     ),
                 ),
@@ -254,11 +254,19 @@ def run_training_pipeline(
             "bootstrap_ci": boot_ci,
         }
         trained_classical[name] = dev_est
+        print(
+            f"[train] {name}: CV BalAcc={cv_metrics['balanced_accuracy']:.3f}, "
+            f"Test BalAcc={test_metrics['balanced_accuracy']:.3f}",
+            flush=True,
+        )
 
     # Deep Learning Models: 1D CNN & CNN-LSTM
     dl_cfg = dict(exp_cfg.get("cnn", {}))
     if dl_epochs is not None:
         dl_cfg["epochs"] = int(dl_epochs)
+    elif len(y_dev) > 2000:
+        dl_cfg["epochs"] = min(int(dl_cfg.get("epochs", 15)), 10)
+        dl_cfg["patience"] = min(int(dl_cfg.get("patience", 5)), 4)
 
     models_path = Path(models_dir)
     models_path.mkdir(parents=True, exist_ok=True)
@@ -327,6 +335,11 @@ def run_training_pipeline(
                 "test_metrics": test_metrics,
                 "bootstrap_ci": boot_ci,
             }
+            print(
+                f"[train] {arch}: CV BalAcc={cv_metrics['balanced_accuracy']:.3f}, "
+                f"Test BalAcc={test_metrics['balanced_accuracy']:.3f}",
+                flush=True,
+            )
 
     # RQ4: Segment-level random split vs participant-level split comparison
     seg_folds = make_segment_leakage_folds(y_dev, n_splits=len(folds), seed=seed)

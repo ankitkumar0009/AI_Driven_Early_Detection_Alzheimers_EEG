@@ -24,19 +24,24 @@ def bootstrap_all() -> dict:
 
         cfg = load_all_configs()["preprocessing"]
         run_batch_preprocessing(RAW_DIR, INTERIM_DIR, cfg)
-        results = run_training_pipeline(interim_dir=INTERIM_DIR, include_deep_learning=True, dl_epochs=20)
+        results = run_training_pipeline(interim_dir=INTERIM_DIR, include_deep_learning=True, dl_epochs=None)
 
         inv = discover_dataset(RAW_DIR)
+        is_synthetic = "SYNTHETIC" in results["dataset_version"]
         if not db.query(DatasetRecord).filter(DatasetRecord.name == results["dataset_version"]).first():
             db.add(
                 DatasetRecord(
                     name=results["dataset_version"],
-                    source="Local Synthetic BIDS Verification Generator (Demo Only)",
+                    source=(
+                        "Local Synthetic BIDS Verification Generator (Demo Only)"
+                        if is_synthetic
+                        else "https://openneuro.org/datasets/ds004504 (CC0)"
+                    ),
                     n_participants=results["n_participants"],
                     n_recordings=int(len(inv)),
                     classes_json=json.dumps(results["classes"]),
                     sfreq=float(cfg.get("sampling_rate_target", 250.0)),
-                    is_synthetic=True,
+                    is_synthetic=is_synthetic,
                 )
             )
         db.add(

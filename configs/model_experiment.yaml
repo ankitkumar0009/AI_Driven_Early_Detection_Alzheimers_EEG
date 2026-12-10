@@ -39,9 +39,9 @@ cnn:
   dropout: 0.5
   lr: 0.001
   weight_decay: 0.01
-  batch_size: 32
-  epochs: 30
-  patience: 8
+  batch_size: 128
+  epochs: 15
+  patience: 5
 
 evaluation:
   bootstrap_iterations: 500

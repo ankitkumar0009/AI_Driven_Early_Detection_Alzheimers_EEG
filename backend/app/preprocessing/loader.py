@@ -266,4 +266,8 @@ def discover_dataset(raw_dir: str | Path) -> pd.DataFrame:
         inv = inv.merge(meta_df, on="participant_id", how="left")
     elif "Group" not in inv.columns:
         inv["Group"] = "UNKNOWN"
+
+    # Map OpenNeuro ds004504 group codes (A=AD, C=CN, F=FTD) to canonical labels
+    group_map = {"A": "AD", "C": "CN", "F": "FTD"}
+    inv["Group"] = inv["Group"].astype(str).str.strip().map(lambda g: group_map.get(g, g))
     return inv

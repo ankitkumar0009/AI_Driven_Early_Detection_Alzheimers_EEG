@@ -170,11 +170,12 @@ def list_samples() -> dict[str, Any]:
     if SAMPLES_DIR.exists():
         for p in sorted(SAMPLES_DIR.iterdir()):
             if p.is_file() and p.suffix.lower() in SUPPORTED_EXTENSIONS:
-                desc = (
-                    "PhysioNet EEGMMIDB public EEG recording (S033R02, 160 Hz, 64 ch -> 19-ch 10-20 subset)"
-                    if p.name.upper().startswith("S033")
-                    else "Approved de-identified synthetic demo EEG sample"
-                )
+                if p.name.upper().startswith("S033"):
+                    desc = "PhysioNet EEGMMIDB public EEG recording (S033R02, 160 Hz, 64 ch -> 19-ch 10-20 subset)"
+                elif p.name.startswith("ds004504_"):
+                    desc = "OpenNeuro ds004504 (CC0) real 19-ch resting-state EEG excerpt"
+                else:
+                    desc = "Approved de-identified synthetic demo EEG sample"
                 items.append(
                     {
                         "sample_id": p.name,

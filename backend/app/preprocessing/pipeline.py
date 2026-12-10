@@ -265,6 +265,10 @@ def run_batch_preprocessing(
         if len(epochs) == 0:
             continue
 
+        max_ep = int(cfg.get("epoch", {}).get("max_epochs_per_recording", 0) or 0)
+        if max_ep > 0 and len(epochs) > max_ep:
+            epochs = epochs[:max_ep]
+
         all_epochs.append(epochs.astype(np.float32))
         for epoch_idx in range(len(epochs)):
             meta_rows.append(

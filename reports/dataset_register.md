@@ -2,14 +2,14 @@
 
 | Field | Record |
 | :--- | :--- |
-| **Dataset name and source** | OpenNeuro ds004504 (Miltiadous et al., 2023) — primary target; plus local synthetic EEG generator for pipeline verification and offline testing |
-| **Access date and licence** | Verify CC0 / OpenNeuro licence on official dataset page (`https://openneuro.org/datasets/ds004504`) before publishing results |
-| **Label definitions** | `AD`: Alzheimer's disease; `FTD`: Frontotemporal dementia (optional multi-class); `CN`: Cognitively normal control. Primary binary task: `AD` (positive) vs. `CN` (negative). |
-| **Participant count** | TBD after downloading `participants.tsv` from ds004504 (do not hardcode unverified counts) |
-| **Recording count and duration** | TBD after running `python -m src.data_validation` |
-| **Channels and sampling rate** | Standard 19-channel 10-20 montage (`Fp1..O2`), native 500 Hz (ds004504), resampled to 250 Hz in pipeline |
-| **Exclusions and missing values** | Logged automatically by `src/data_validation.py` into `reports/data_quality.html` and `reports/data_quality.json` |
-| **Data split strategy** | Participant-level `StratifiedGroupKFold` (5 folds) + isolated held-out test set where applicable; verified by `tests/test_splits.py` |
-| **Demographics (age, sex) by class** | Recorded during EDA (`notebooks/01_eda_and_qc.ipynb`) and tested via metadata-only confound sanity check |
-| **Clinical scores (e.g., MMSE)** | Analysis only (if present in `participants.tsv`); **never** used as a model input feature |
-| **Recording device / site / session** | Checked during EDA for confounding with class |
+| **Dataset name and source** | OpenNeuro `ds004504` (Miltiadous et al., 2023) — `https://openneuro.org/datasets/ds004504` |
+| **Access date and licence** | Accessed 2026-12-09 · Licence: **CC0** (per `dataset_description.json`) |
+| **Label definitions** | `A` -> `AD` (Alzheimer's disease), `C` -> `CN` (cognitively normal control), `F` -> `FTD` (frontotemporal dementia). Primary binary task: `AD` (positive) vs. `CN` (negative). |
+| **Participant count** | 88 total participants (`36 AD`, `29 CN`, `23 FTD`); 65 participants in primary binary (`AD` vs `CN`) task |
+| **Recording count and duration** | 88 resting-state eyes-closed `.set` recordings (~10–13 min each; capped at up to 120 cleaned 4 s epochs per recording to prevent duration bias) |
+| **Channels and sampling rate** | Standard 19-channel 10–20 montage (`Fp1..O2`), native `500.0 Hz`, resampled to `250.0 Hz` in preprocessing |
+| **Exclusions and missing values** | Logged automatically in `reports/preprocessing_qc.json` |
+| **Data split strategy** | 20% participant-level held-out test set + 5-fold participant-level `StratifiedGroupKFold` CV (`datasets/splits/`) |
+| **Demographics (age, sex) by class** | Recorded in `participants.tsv` and checked via metadata-only confound sanity check |
+| **Clinical scores (MMSE)** | Recorded in `participants.tsv` for analysis only; **never** used as a model input feature |
+| **Recording device / site / session** | Single-site routine clinical EEG protocol documented by Miltiadous et al. (2023) |

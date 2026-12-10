@@ -1,6 +1,6 @@
 # Preprocessing configuration (Section 12 & Appendix D.1)
 dataset:
-  name: "OpenNeuro ds004504 (or compatible 10-20 EEG BIDS/EDF/SET)"
+  name: "OpenNeuro ds004504 (CC0, Miltiadous et al., 2023)"
   expected_channels:
     - Fp1
     - Fp2
@@ -42,6 +42,7 @@ reference: average
 epoch:
   length_s: 4.0
   step_s: 2.0 # 50% overlap
+  max_epochs_per_recording: 120 # Cap per participant to balance duration & memory
 
 artifact:
   method: threshold # threshold | ica | provided_derivative

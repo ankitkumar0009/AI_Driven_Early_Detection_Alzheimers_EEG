@@ -6,6 +6,7 @@ import math
 from typing import Any
 
 import numpy as np
+from joblib import Parallel, delayed
 from scipy.signal import welch
 from scipy.stats import kurtosis, skew
 from sklearn.base import BaseEstimator, TransformerMixin
@@ -194,6 +195,15 @@ def extract_epoch_features(
     return vector, names
 
 
+def _extract_chunk(
+    chunk: np.ndarray,
+    sfreq: float,
+    channel_names: list[str],
+    feat_cfg: dict[str, Any],
+) -> list[np.ndarray]:
+    return [extract_epoch_features(ep, sfreq, channel_names, feat_cfg)[0] for ep in chunk]
+
+
 def extract_features_batch(
     epochs: np.ndarray,
     sfreq: float,
@@ -202,12 +212,17 @@ def extract_features_batch(
 ) -> tuple[np.ndarray, list[str]]:
     if len(epochs) == 0:
         raise ValueError("Cannot extract features from empty epoch array.")
-    rows, feat_names = [], []
-    for idx in range(len(epochs)):
-        vec, names = extract_epoch_features(epochs[idx], sfreq, channel_names, feat_cfg)
-        rows.append(vec)
-        if idx == 0:
-            feat_names = names
+    _, feat_names = extract_epoch_features(epochs[0], sfreq, channel_names, feat_cfg)
+    if len(epochs) < 128:
+        rows = [extract_epoch_features(ep, sfreq, channel_names, feat_cfg)[0] for ep in epochs]
+        return np.vstack(rows), feat_names
+
+    chunk_size = max(64, len(epochs) // 8)
+    chunks = [epochs[i : i + chunk_size] for i in range(0, len(epochs), chunk_size)]
+    nested = Parallel(n_jobs=-1)(
+        delayed(_extract_chunk)(c, sfreq, channel_names, feat_cfg) for c in chunks
+    )
+    rows = [vec for part in nested for vec in part]
     return np.vstack(rows), feat_names
 
 
